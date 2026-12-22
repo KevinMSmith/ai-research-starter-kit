@@ -1,22 +1,21 @@
 ---
 name: close
-description: Use when a unit of work is complete, before the session ends. Appends the log block, rewrites the one-screen resume point, checks raw/, commits and pushes.
+description: Use when a piece of work is finished, before the conversation ends. Writes the log, rewrites the page that says where the work stands, checks the originals, and saves everything in Git.
 ---
 
-# Close a unit of work
+# Close a piece of work
 
-The record lives in the files, not in the conversation. A session that ends without this step leaves the next one
-without its memory.
+The record is in the files, not in the conversation. Without this step the next conversation starts without a memory.
 
-1. **The log block.** Append to `log/<YYYY-MM>.md` (create the month's file if needed) one block in the shape of
-   `templates/log-block.md`: what was asked, what was read, what was produced, the decisions taken without asking
-   (each with how to undo it), what the author does next, and what is open.
-2. **The resume point.** Rewrite `PROGRESS.md`: where the work is, what was verified, the author's open items, the
-   agent's open items. It stays one screen.
-3. **The rules.** If the author corrected the same thing twice in this session, put the rule where it will act
-   (`AGENTS.md`, working process 5): a step of one task into that skill; a rule a script could enforce proposed to
-   the author as a hook or a setting; otherwise one line with its reason in `AGENTS.md`. The story goes into
-   `DECISIONS.md`.
-4. **Check.** `python tools/deposit.py verify`; `git status --short` shows only what this unit changed.
-5. **Commit and push**: one commit with a message that says what and why; `git push` if a remote exists.
-6. **Hand over**: what was done, what the author does first, and any question for the author with a recommendation.
+1. **The log.** Add one block to `log/<year>-<month>.md` in the shape of `templates/log-block.md`: what was asked, what
+   was made, what was decided without asking and how to undo it, and what is open. Take the date and time from the
+   computer (`date`), not from memory.
+2. **Where the work stands.** Rewrite `PROGRESS.md` on one screen: the present state, what was checked, and at most five
+   questions for the author, each with a recommendation. Remove what is no longer true. History belongs in the log.
+3. **Corrections.** If the author corrected something for the second time, now or in an earlier session, put it where it
+   will act: a step of one task in that task's skill, a thing that a program can check in a program, otherwise one line
+   in `AGENTS.md`. Ask the author whether it holds for all their projects; if so, it belongs in their own instructions
+   in the user folder.
+4. **Check** with `python tools/deposit.py verify` and `git status --short`.
+5. **Save**: one commit that says what and why, naming the files, and `git push` if there is an online copy.
+6. **Tell the author** in at most ten sentences what was done, what to look at first, and what to decide.

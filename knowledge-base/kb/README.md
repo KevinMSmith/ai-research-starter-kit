@@ -1,10 +1,10 @@
-# kb — the curated knowledge
+# kb: the knowledge pages
 
-Pages written by the agent from the cards and the sources, under the rules of `AGENTS.md`: every factual statement
-footnoted to a passage (`M03¶12`) or under a heading `### Inferred`; one home per fact; no word limit.
+**Light level:** one page, `summary.md`, written by the agent. It says what the material holds, subject by subject, what
+is agreed, what is disputed, and what is missing. Every statement names its passage (`M03¶12`) or stands under
+`### Inferred`. Aim for at most about 1,500 words: when it grows past that, cut it, or move one subject to a page of its
+own.
 
-The page types are not fixed in advance. A type gets its own folder when its third page would be written. Types that
-have served research projects: a **primer** (how one part of the subject works, for a newcomer), a **concept** (one
-term or component), a **decision** (a choice, its stated and its inferred reasons, the alternatives, what would make it
-reconsidered), an **evidence** record (one measured or simulated result and what it rests on), and registers of
-**assumptions** (every number with its basis), **open questions**, and **people by role**. `index.md` lists every page.
+**Full level:** pages by subject, listed in `index.md`. Kinds of page that have proved useful are an explanation of one
+part of the subject, a decision with its reasons and the options that were rejected, a result with what it rests on, and
+a list of open questions. Each fact stands on one page, and other pages link to it.

@@ -1,13 +1,9 @@
-## <date>, <time from> to <time to> — <what was done, in one line>
+## <date>, <time from> to <time to>: <what was done, in one line>
 
-**What was asked.** <In the author's words where they are short.>
+**Asked.** <In the author's own words where they are short.>
 
-**Read.** <The files and sources read.>
+**Made.** <Each file written or changed, and how it was checked.>
 
-**Produced.** <Each file written or changed, and what changed.>
+**Decided without asking.** <Each decision, its reason, and how to undo it.>
 
-**Decided without asking.** <Each decision with its reason and how to undo it.>
-
-**What the author does next.** <One to three sentences.>
-
-**Open.** <What remains.>
+**Open.** <What remains, and who does it.>

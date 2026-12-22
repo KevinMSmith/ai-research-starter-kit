@@ -8,13 +8,17 @@ A page in kb/ cites a passage as <ID>¶<n>, for example M03¶12 for paragraph 12
 made again from raw/, so a rendering is never edited by hand; a fault in it is fixed here, in the script.
 
 What each kind of file becomes:
-  .pdf            the text of each page (pypdf); a scanned PDF without a text layer gives nothing, and says so
-  .docx           paragraphs and tables (python-docx)
-  .pptx           each slide's text and its speaker notes, under a heading per slide (python-pptx)
+  .pdf            the text of each page (pypdf), cut into paragraphs where a line ends a sentence before the page's
+                  edge; a scanned PDF without a text layer gives nothing, and says so
+  .docx           paragraphs, tables, text boxes, headers, footnotes and comments (python-docx)
+  .pptx           each slide's text, tables, charts, grouped objects and speaker notes, under a heading per slide
+                  (python-pptx). Pictures in a .docx or .pptx are counted, not read
   .xlsx           each sheet, one paragraph per row, a computed cell with its formula (openpyxl)
-  .vtt            a Teams transcript: its cues joined into paragraphs. Speaker names are REMOVED unless the
-                  option --keep-speakers is given, so that no name from a meeting reaches the agent by default
-  .eml            the headers and the plain text of an e-mail
+  .vtt            a Teams transcript: its cues joined into paragraphs. The labels of the speakers become "Speaker 1",
+                  "Speaker 2" unless the option --keep-speakers is given. This does not make a transcript anonymous:
+                  names that are spoken in the text remain, and the original in raw/ keeps every name
+  .eml            the headers, the text and the names of the attachments of an e-mail; a message that exists only as
+                  a web page (HTML) is turned into plain text
   .txt .md .csv   copied, one paragraph per block of lines
   anything else   listed in the header as not rendered; the agent reads it directly if it can
 
@@ -24,6 +28,7 @@ The four packages for the first four kinds are installed once with:
 import datetime
 import email
 import email.policy
+import html.parser
 import os
 import re
 import sys
@@ -46,38 +51,175 @@ def blocks(text):
     return [b.strip() for b in re.split(r"\n\s*\n", text.replace("\r\n", "\n")) if b.strip()]
 
 
+def page_blocks(text):
+    """The paragraphs of a PDF page. A PDF stores the places of words, not paragraphs, so they are found again:
+    from the empty lines where those make sense; otherwise at a line that ends a sentence and is clearly shorter
+    than the longest lines; and in a page stored word by word, after about 500 characters at the end of a sentence."""
+    found = blocks(text)
+    if len(found) > 1 and len(text.split()) / len(found) >= 12:
+        return found
+    lines = [" ".join(l.split()) for l in text.splitlines() if l.strip()]
+    if not lines:
+        return []
+    ends = re.compile(r"[.:!?)\]][\"'”’»]?$")
+    if len(found) > 1 and sum(len(l) for l in lines) / len(lines) < 40:
+        out, part = [], ""
+        for word in " ".join(lines).split():
+            part += (" " if part else "") + word
+            if len(part) > 500 and ends.search(word):
+                out, part = out + [part], ""
+        return out + ([part] if part else [])
+    longest = max(len(l) for l in lines)
+    out, part = [], []
+    for l in lines:
+        part.append(l)
+        if ends.search(l) and (len(l) < 0.85 * longest or len(" ".join(part)) > 900):
+            out.append("\n".join(part))
+            part = []
+    return out + (["\n".join(part)] if part else [])
+
+
+class PageText(html.parser.HTMLParser):
+    """The readable text of a web page: a new line for each block, nothing from scripts and style sheets."""
+    BLOCK = {"p", "div", "br", "li", "tr", "h1", "h2", "h3", "h4", "table", "blockquote"}
+
+    def __init__(self):
+        super().__init__()
+        self.parts, self.hidden = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        self.hidden += tag in ("script", "style", "head")
+        if tag in self.BLOCK:
+            self.parts.append("\n" if tag in ("br", "tr", "li") else "\n\n")
+
+    def handle_endtag(self, tag):
+        self.hidden -= tag in ("script", "style", "head") and self.hidden > 0
+        if tag in self.BLOCK - {"br", "tr", "li"}:
+            self.parts.append("\n\n")
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.parts.append(re.sub(r"\s+", " ", data))
+
+
+def page_text(source):
+    reader = PageText()
+    reader.feed(source)
+    return re.sub(r"[ \t]*\n[ \t]*", "\n", "".join(reader.parts))
+
+
 def pdf(path):
     pypdf = need("pypdf")
     out = []
     for i, page in enumerate(pypdf.PdfReader(path).pages, 1):
         t = page.extract_text() or ""
         out.append(("h", f"Page {i}"))
-        out += [("p", b) for b in blocks(t)] or [("p", "(no text layer on this page)")]
+        out += [("p", b) for b in page_blocks(t)] or [("p", "(no text layer on this page)")]
     return out
 
 
 def docx(path):
+    """Paragraphs, tables, text boxes, headers, footnotes and comments, in the order of the file."""
     need("docx")
     import docx as d
-    doc = d.Document(path)
-    out = [("p", p.text) for p in doc.paragraphs if p.text.strip()]
-    for n, table in enumerate(doc.tables, 1):
-        out.append(("h", f"Table {n}"))
-        for row in table.rows:
-            out.append(("p", " | ".join(c.text.strip() for c in row.cells)))
+    from docx.oxml import parse_xml
+    from lxml import etree
+    doc, out, pictures = d.Document(path), [], 0
+
+    def name(el):
+        return etree.QName(el).localname if isinstance(el.tag, str) else ""
+
+    def text(p):
+        got, boxes, stack = [], [], [p]
+        while stack:
+            el = stack.pop()
+            kind = name(el)
+            if kind == "txbxContent":
+                boxes.append(el)
+            elif kind == "t":
+                got.append(el.text or "")
+            elif kind in ("tab", "br", "cr"):
+                got.append(" ")
+            elif kind not in ("Fallback", "pPr"):  # Fallback repeats a text box for old versions of Word
+                stack.extend(reversed(el))
+        return "".join(got).strip(), boxes
+
+    def walk(el, label=""):
+        for child in el:
+            kind = name(child)
+            if kind == "p":
+                words, boxes = text(child)
+                if words:
+                    out.append(("p", label + words))
+                for box in boxes:
+                    walk(box, "Text box: ")
+            elif kind == "tbl":
+                out.append(("p", "Table:"))
+                for row in child.iter("{*}tr"):
+                    if next(row.iterancestors("{*}tbl")) is child:
+                        cells = [" ".join(filter(None, (text(p)[0] for p in cell.iter("{*}p"))))
+                                 for cell in row.iterchildren("{*}tc")]
+                        out.append(("p", " | ".join(cells)))
+            elif kind in ("sdt", "sdtContent", "ins", "footnote", "endnote", "comment"):
+                walk(child, label)
+
+    walk(doc.element.body)
+    pictures = sum(1 for _ in doc.element.body.iter("{*}blip"))
+    if pictures:
+        out.append(("p", f"[Not read here: {pictures} pictures]"))
+    seen = set()
+    for rel in doc.part.rels.values():
+        kind = rel.reltype.rsplit("/", 1)[-1]
+        if kind in ("header", "footer", "footnotes", "endnotes", "comments") and not rel.is_external:
+            before = len(out)
+            walk(parse_xml(rel.target_part.blob))
+            added = [x for x in out[before:] if x not in seen]
+            seen.update(added)
+            out[before:] = [("h", kind.capitalize())] + added if added else []
     return out
 
 
 def pptx(path):
+    """Each slide's text, tables, charts, grouped objects and notes."""
     need("pptx")
     from pptx import Presentation
+
+    def shapes(group):
+        for shape in group:
+            if hasattr(shape, "shapes"):      # a group: its members may be groups again
+                yield from shapes(shape.shapes)
+            else:
+                yield shape
+
     out = []
     for i, slide in enumerate(Presentation(path).slides, 1):
         out.append(("h", f"Slide {i}"))
-        for shape in slide.shapes:
-            if shape.has_text_frame and shape.text_frame.text.strip():
-                out.append(("p", shape.text_frame.text.strip()))
-        if slide.has_notes_slide and slide.notes_slide.notes_text_frame.text.strip():
+        unread = 0
+        for shape in shapes(slide.shapes):
+            if shape.has_text_frame:
+                if shape.text_frame.text.strip():
+                    out.append(("p", shape.text_frame.text.strip()))
+            elif getattr(shape, "has_table", False) and shape.has_table:
+                out.append(("p", "Table:"))
+                for row in shape.table.rows:
+                    out.append(("p", " | ".join(c.text.strip() for c in row.cells)))
+            elif getattr(shape, "has_chart", False) and shape.has_chart:
+                try:
+                    out.append(("p", "Chart:"))
+                    for plot in shape.chart.plots:
+                        names = [str(c) for c in plot.categories]
+                        for series in plot.series:
+                            values = list(series.values)
+                            out.append(("p", f"{series.name}: " + ", ".join(
+                                f"{n} = {v}" for n, v in zip(names or range(1, len(values) + 1), values))))
+                except Exception:             # a kind of chart that python-pptx does not know
+                    unread += 1
+            else:
+                unread += 1
+        if unread:
+            out.append(("p", f"[Not read here: {unread} pictures or drawings]"))
+        if slide.has_notes_slide and slide.notes_slide.notes_text_frame is not None \
+                and slide.notes_slide.notes_text_frame.text.strip():
             out.append(("p", "Notes: " + slide.notes_slide.notes_text_frame.text.strip()))
     return out
 
@@ -139,9 +281,15 @@ def vtt(path, keep):
 def eml(path):
     msg = email.message_from_binary_file(open(path, "rb"), policy=email.policy.default)
     out = [("p", f"{h}: {msg[h]}") for h in ("From", "To", "Cc", "Date", "Subject") if msg[h]]
-    body = msg.get_body(preferencelist=("plain",))
+    body = msg.get_body(preferencelist=("plain", "html"))
     if body:
-        out += [("p", b) for b in blocks(body.get_content())]
+        text = body.get_content()
+        out += [("p", b) for b in blocks(page_text(text) if body.get_content_type() == "text/html" else text)]
+    else:
+        out.append(("p", "(no text found in this message; open the original)"))
+    names = [a.get_filename() for a in msg.iter_attachments() if a.get_filename()]
+    if names:
+        out.append(("p", "Attachments, not rendered here: " + "; ".join(names)))
     return out
 
 

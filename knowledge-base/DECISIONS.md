@@ -1,8 +1,7 @@
 # Decisions
 
-One row per decision, newest at the bottom: the date, what was decided, the reason, who decided, and the source (a
-dictation, a meeting, a message). A decision that replaces an earlier one says so in the last column; the earlier row
-is kept.
+One row per decision, the newest at the bottom. A decision that replaces an earlier one says so, and the earlier row
+stays. Write a decision when it changes what is done next, not for every small choice.
 
-| Date | Decision | Reason | Who | Source | Replaces |
+| Date | Decision | Reason, and what would change it | Who decided | Source | Replaces |
 |---|---|---|---|---|---|

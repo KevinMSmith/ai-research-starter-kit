@@ -72,7 +72,7 @@ def add(src, id_, what):
     if not ID_RE.match(id_):
         sys.exit(f"'{id_}' is not an ID: one to three capital letters and a number, for example K03 or D12 (AGENTS.md)")
     if not os.path.isabs(src) and not os.path.exists(src):
-        src = os.path.join(INBOX, src)
+        src = os.path.join(os.path.expanduser(INBOX), src)
     if not os.path.isfile(src):
         sys.exit(f"no such file: {src}")
     existing = rows()

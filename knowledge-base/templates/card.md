@@ -1,20 +1,16 @@
 # <ID>: <what it is>
 
-Source: `sources/<ID>.md` (from `raw/<file>`). Date of the original: <date>. Written by the agent on <date>.
-Read: <what the card was written from: the whole source, some parts (which), or only an abstract or a summary. A card
-read from an abstract cannot carry a method or a number; check the full text before such a claim is used.>
+Source: `sources/<ID>.md`. Date of the original: <date>. Card written on <date>, from <the whole source, or which part>.
 
 ## What it is
-<Two or three sentences: who made it, when, for what.>
+<Two or three sentences: who made it, when, and for what.>
 
 ## What it holds
-<One line per item, each with its anchor, for example "The supply air temperature was lowered to 18 °C in March (¶14).">
+<One line per item with its paragraph, for example "The builder offers to start on 4 May (¶14)." Keep apart what was
+proposed, what was decided, and where people disagreed.>
 
-## Proposed, decided, disagreed
-<What was proposed, what was decided, and where people disagreed, kept apart, each with its anchor. "None" if empty.>
+## Numbers and promises
+<Each with its unit or date, its basis (measured, calculated, estimated, stated) and its paragraph.>
 
-## Numbers
-<Each number with its unit, its basis (measured, simulated, estimated, stated) and its anchor. "None" if empty.>
-
-## Questions it raises
-<What the source leaves open, or contradicts in another source. "None" if empty.>
+## What it leaves open
+<Questions, and contradictions with other sources.>

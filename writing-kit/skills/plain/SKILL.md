@@ -1,12 +1,13 @@
 ---
 name: plain
-description: Re-explain the previous answer, or rewrite a named document, in plain teaching English for a newcomer to the field, with every term defined and every code explained in words. Use when the reader says an answer was cryptic, jargon-heavy or hard to follow, or asks for /plain.
+description: Re-explain the previous answer, or rewrite a named document, in plain language for a newcomer to the field, with every term defined and every code explained in words. Use when the reader says an answer was cryptic, jargon-heavy or hard to follow, or asks for /plain.
 argument-hint: "[a file to rewrite, or nothing for the previous answer]"
 ---
 
-# Plain: re-explain in plain teaching English
+# Plain: re-explain in plain language
 
-The reader found something hard to follow. Re-explain it for an intelligent reader who is new to the field. Do not
+The reader found something hard to follow. Re-explain it, in the language of
+the conversation, for an intelligent reader who is new to the field. Do not
 answer a different question, and do not add new work.
 
 ## With no argument: the previous answer

@@ -1,28 +1,27 @@
 ---
 name: deposit
-description: Use when a file is in the inbox for this knowledge base, or the author names one to deposit: a transcript, a dictation, a document, an e-mail, a paper, data. Deposits it into raw/ under the next ID, renders it to text, writes its card, and commits.
+description: Use when a file is in the inbox of this project, or the author names a file to keep, for example a transcript, a dictation, a letter, a contract, an e-mail, a paper or data. Copies it unchanged into raw/ under an ID, makes its text, brings the summary page up to date, and saves the step.
 ---
 
-# Deposit: from the inbox into raw/, rendered, carded, committed
+# Deposit: from the inbox into the project
 
-`raw/` holds the originals, and the guard hook refuses any direct write to it. A deposit goes through
-`tools/deposit.py`, which copies the file under its ID, checksums it and lists it in `raw/MANIFEST.md`.
-
-1. **Identify.** For each file: what it is, its date, its ID class from the table in `AGENTS.md`, and the next number
-   (`python tools/deposit.py next <CLASS>`). A later version of a deposited document is `<ID>-r2`. If the class is not
-   clear, ask the author in one sentence, with a recommendation.
-2. **Deposit.** `python tools/deposit.py add "<file name in the inbox>" <ID> "<what it is, in one line>"`, then
-   `python tools/deposit.py verify`.
-3. **Render.** `python tools/extract.py <ID>`. If a package is missing, the script names the command that installs
-   it. Install it for this user or in the project's environment, and name the install in the log block; ask only
-   before a system-wide install, a new account or a paid tool. A kind of file the script does not render is read
-   directly if possible.
-4. **Card.** Read `sources/<ID>.md` and nothing else, and write `sources/cards/<ID>.md` from `templates/card.md`: what
-   the source holds, item by item, each with its anchor (`¶n`); what was proposed, decided and disagreed, kept apart;
-   every number with its unit and basis; the questions it raises. Write "None" under an empty heading. A card is as
-   long as the source's content needs. Quote where the exact words matter: a definition, a number, a decision, a
-   learning objective, the author's own words.
-5. **Commit** with a message that names the ID and what it is, for example "Deposit M04: project meeting of
-   3 November 2026, transcript and card".
-6. **Report** in two or three sentences what the source holds that is new for the project, and anything in it that
-   contradicts an earlier source.
+1. **Identify** each file: what it is, its date, and its ID letter from the table in `AGENTS.md`. The next number comes
+   from `python tools/deposit.py next <LETTER>`. If the letter is not clear, choose the nearest one and say so.
+   Leave a file that does not belong to this project in the inbox, and tell the author: an original is not removed again
+   once it is deposited.
+2. **Copy** with `python tools/deposit.py add "<file name in the inbox>" <ID> "<what it is, in one line, with its date>"`,
+   then `python tools/deposit.py verify`. The one-line description is the index of the project's sources, so make it
+   specific. The script refuses a file that is already deposited. The inbox keeps its copy; the author may empty it.
+3. **Make the text** with `python tools/extract.py <ID>`. If a package is missing, the script names the command that
+   installs it. Look at the result. A scan or a photograph gives no text, and pictures inside Word and PowerPoint files are
+   counted but not read. Read such a picture, and a kind of file that the script does not know, yourself if you can. Write
+   what you read into `sources/<ID>-read.md`, in numbered paragraphs, with the note "read by the agent, not checked", and tell
+   the author which files this concerns.
+4. **Read the text**: all of it up to about 50 pages; of a longer one, the contents and the parts that matter here, and
+   write in the summary how much was read.
+5. **Update what the project knows.** At the light level, bring `kb/summary.md` up to date: what is new, what changed,
+   what disagrees with an earlier source, each statement with its passage (`E03¶4`). At the full level, write the card
+   first (`templates/card.md`), then the pages (skill `integrate`).
+6. **Save** once for all files of this round, with a message that names the IDs, for example "Deposit E03: the builder's
+   answer of 3 March".
+7. **Report** in two or three sentences what is new, and anything that contradicts an earlier source.

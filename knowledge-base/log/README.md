@@ -1,4 +1,4 @@
-# log — the session log
+# log: the history
 
-One file a month (`2026-11.md`), append-only: one block per session, in the shape of `templates/log-block.md`. The log
-is the history; `PROGRESS.md` is the present.
+One file a month, for example `2027-01.md`. A block is added at the end of each session (shape: `templates/log-block.md`)
+and is not changed afterwards. `PROGRESS.md` is the present; this folder is the past.

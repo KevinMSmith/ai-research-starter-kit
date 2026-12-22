@@ -1,15 +1,9 @@
----
-type: <primer | concept | decision | evidence | register | ...>
-status: <draft | checked by the author on <date>>
-sources: [<ID>, <ID>]
----
+# <Title: the usual name of the subject>
 
-# <Title: the standard name of the thing>
+*Sources: <ID>, <ID>. Last changed: <date>. Checked by the author: <no, or the date>.*
 
-<The content. Every factual statement carries a footnote to the passage it rests on.[^1]>
+<The content. Every statement names its passage (M03¶12).>
 
 ### Inferred
 
-<What the agent concluded or reconstructed, marked as such, with its reasoning.>
-
-[^1]: M03¶12.
+<What the agent concluded, with its reasoning.>

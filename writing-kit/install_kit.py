@@ -2,7 +2,7 @@
 r"""Install the writing kit of the starter kit into the user folder of this machine.
 
 The writing kit makes the agent write plainly for you: in complete statements with their background, with every term
-from outside your field explained (guide/03-the-writing-kit.md explains each part). This script puts its files where
+from outside your field explained (writing-kit/README.md explains each part). This script puts its files where
 Claude Code (and Codex, if it is installed) reads them, so that they apply in every project on the machine:
 
   1. Your instructions (writing-kit/user-instructions.md, with the blanks filled in) go into ~/.claude/CLAUDE.md,
@@ -20,8 +20,7 @@ replaces what it installed before. Open a new conversation in Claude Code afterw
   python writing-kit/install_kit.py --check      show what is installed and what differs; change nothing
   python writing-kit/install_kit.py --uninstall  remove what this script installed (the backups of settings.json stay)
 
-Standard library only; runs on Windows, macOS and Linux. Adapted from the script in the repository
-ai-research-workflows, tested there on 31 October 2026.
+Standard library only; runs on Windows, macOS and Linux.
 """
 import argparse
 import datetime
