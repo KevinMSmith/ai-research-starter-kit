@@ -54,10 +54,12 @@ Four habits find most errors.
 2. **Let a second agent check, and do not tell it what you expect.** Start a new conversation and write: "Compare every
    number and name in `letter.md` with the documents in this folder. List what does not agree." The conversation that
    wrote the text tends to defend it.
-3. **Write your own opinion first** when a decision is yours. In an experiment that Anthropic published in October 2026,
-   50 analysts each made four choices, and 86 per cent of the choices followed what the agent had secretly been told to
-   prefer. Without influence it would have been about half. Half of the analysts still called the result more their own
-   than the agent's ([report](https://www.anthropic.com/research/agents-judgment-calls)).
+3. **Decide first what would convince you**, when a decision is yours. Write down your own view and the limit that decides,
+   for example "we buy only if it pays back within eight years". Then ask for the best arguments for each side. In an
+   experiment that Anthropic published in October 2026, 50 analysts each made four choices, and 86 per cent of the choices
+   followed what the agent had secretly been told to prefer. Without influence it would have been about half. Half of the
+   analysts still called the result more their own than the agent's
+   ([report](https://www.anthropic.com/research/agents-judgment-calls)).
 4. **Ask what it was unsure of, and what it did not do.** Agents often leave this out of a report.
 
 Be careful with a report that says "all tests passed" or "everything is verified". Ask to see the evidence for one

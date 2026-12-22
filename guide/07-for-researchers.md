@@ -21,6 +21,13 @@ with a data processing agreement for confidential material. In October
 2026 Claude was on the list of tools that the IT department had not assessed, which means that it may be used for
 non-critical data only [3]. Read the current page before you begin, because such lists change.
 
+**A plan for research groups.** Anthropic sells a [Team plan for
+scientists](https://support.claude.com/en/articles/16634237-claude-team-plan-for-scientists) to leaders of research groups at
+universities, also for one person. A standard seat is free and a premium seat costs 15 US dollars a month, for 12 months. It
+runs under the commercial terms, which include a data processing agreement. The places are limited, some computer fields are
+full, and firms are excluded (read on 23 December 2026). The agreement is with whoever signs it, so ask your
+university first whether you may accept it, and whether it then covers confidential material.
+
 A useful model for other places is the University of Oslo's rules for agents, in force since 1 November 2026 [4]. They
 separate limited use (your own notes, drafts and research code) from significant use (creating or deleting course content) and critical use (grades,
 personal records), and they ask for more control at each level.

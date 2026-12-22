@@ -19,7 +19,7 @@ Anthropic's pages on 23 December 2026. This is a layperson's reading and not leg
 | **private matters** | Pro, Max and Ultra are private plans. In the European Economic Area and Switzerland the contract is written for private use and excludes commercial or business purposes ([consumer terms](https://www.anthropic.com/legal/consumer-terms), introduction and section 11). | Pro |
 | **your own business**, also a small one | The commercial terms begin with the Team plan, for 2 to 150 people. Anthropic may not train its models on a customer's content under these terms ([commercial terms](https://www.anthropic.com/legal/commercial-terms)). | Team, which is sold for at least two people. If you work alone, ask Anthropic which plan fits before you use business documents |
 | **an employer or a school** | Your organisation decides which services may read its documents. | Ask first which AI services are approved. Until then, use only documents that are already public, or your own |
-| **research at a university** | As for an employer, with more rules. | [Guide 7](07-for-researchers.md) |
+| **research at a university** | As for an employer, with more rules. | [Guide 7](07-for-researchers.md), which also names a cheap plan for research groups |
 
 Many people use a private plan at work all the same. The kit cannot recommend it, because the contract does not cover it.
 

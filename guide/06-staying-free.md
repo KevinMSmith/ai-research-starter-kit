@@ -43,7 +43,7 @@ careful user does.
   2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), experienced programmers believed that
   AI had made them 20 per cent faster, while they had needed 19 per cent more time. The tools are better now, but the
   misjudgement can still happen. Compare one task with and without it.
-- **Practise your own skill regularly without it**, and form your own view before you ask for the agent's.
+- **Practise your own skill regularly without it**, and write down what would decide a question before you ask the agent.
 - **Do not automate what you have not done by hand**, because you will not see when it goes wrong.
 
 None of this requires a particular company. It is also the best protection against the next change of product.
